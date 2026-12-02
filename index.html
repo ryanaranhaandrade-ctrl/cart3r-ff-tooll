@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#09090c">
+<title>CART3R FF TOOL</title>
+<style>
+:root{--bg:#09090c;--panel:#141419;--panel2:#1b1b22;--red:#ff2948;--red2:#a90e29;--muted:#9a9aa6;--line:#303039;--green:#55e6a5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#30101b 0,transparent 38%),var(--bg);color:#f7f7fa;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer}.app{max-width:1120px;margin:auto;padding:20px 18px 50px}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 2px 24px;border-bottom:1px solid var(--line)}
+.brand{font-weight:950;letter-spacing:1.4px;font-size:21px}.brand span{color:var(--red)}.status{font-size:11px;color:var(--green);letter-spacing:1.5px}.status:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:8px;box-shadow:0 0 10px var(--green)}
+.hero{padding:35px 2px 25px}.eyebrow{color:var(--red);font-size:11px;font-weight:800;letter-spacing:2.5px}.hero h1{font-size:clamp(34px,7vw,64px);line-height:.98;margin:12px 0}.hero h1 span{color:var(--red)}.hero p{color:var(--muted);max-width:620px;line-height:1.6;margin:0}
+.notice{margin:18px 0;background:#211018;border:1px solid #632235;border-radius:13px;padding:13px 15px;color:#e9cbd2;font-size:12px;line-height:1.55}
+.nav{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:20px 0}.nav button{background:var(--panel);border:1px solid var(--line);border-radius:11px;color:#c8c8d0;padding:13px 8px;font-size:12px;font-weight:700}.nav button.active{background:#35121d;border-color:var(--red);color:#fff;box-shadow:0 0 18px #ff29481c}
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:15px}.card{background:linear-gradient(145deg,#19191f,#111115);border:1px solid var(--line);border-radius:16px;padding:19px;box-shadow:0 12px 35px #0003}.card h2{font-size:16px;margin:0 0 6px}.sub{font-size:12px;color:var(--muted);margin:0 0 18px}
+.metric{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:13px 0;font-size:13px}.metric:last-child{border:0}.metric b{color:#fff}
+label{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin:19px 0 10px}output{color:var(--red);font-weight:800}
+input[type=range]{width:100%;accent-color:var(--red)}
+.primary,.secondary{border:0;border-radius:10px;padding:13px 16px;font-weight:800;font-size:12px;letter-spacing:.6px}.primary{background:linear-gradient(100deg,var(--red2),var(--red));color:white;box-shadow:0 5px 18px #ff29482c}.secondary{background:#282830;color:#eee;border:1px solid #41414c}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.arena{position:relative;height:300px;background:radial-gradient(circle at center,#24242d,#09090d 70%);border:1px solid #393943;border-radius:13px;overflow:hidden;touch-action:manipulation}
+.arena:before,.arena:after{content:"";position:absolute;background:#ffffff12}.arena:before{width:1px;height:100%;left:50%}.arena:after{height:1px;width:100%;top:50%}
+.target{position:absolute;width:34px;height:34px;border:2px solid var(--red);border-radius:50%;background:#ff294826;box-shadow:0 0 18px #ff294880;transform:translate(-50%,-50%);display:grid;place-items:center}.target:after{content:"";width:7px;height:7px;background:white;border-radius:50%}
+.hidden{display:none!important}.panel{display:none}.panel.active{display:block}
+footer{text-align:center;color:#777783;font-size:10px;letter-spacing:1.5px;padding:28px 0 8px}
+@media(max-width:720px){.app{padding:13px 13px 35px}.grid{grid-template-columns:1fr}.nav{grid-template-columns:repeat(2,1fr)}.hero{padding-top:28px}.arena{height:270px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand">CART3R<span>.</span> FF TOOL</div><div class="status">TRAINING MODE</div></header>
+<section class="hero"><div class="eyebrow">MOBILE TRAINING ENVIRONMENT / V1.0</div><h1>TRAIN SMART.<br><span>PLAY BETTER.</span></h1><p>Um painel independente para treino de mira, simulação de campo de visão e configurações pessoais. Não modifica nem interage com Free Fire.</p></section>
+<div class="notice"><b>AVISO:</b> Este é um simulador de treinamento independente. O modo ESP mostra apenas elementos fictícios nesta arena; não revela jogadores, não altera o jogo e não oferece mira automática.</div>
+<nav class="nav">
+<button class="active" data-tab="dashboard">⌂ &nbsp; PAINEL</button>
+<button data-tab="aim">◎ &nbsp; AIM TRAINER</button>
+<button data-tab="fov">◉ &nbsp; FOV SIMULATOR</button>
+<button data-tab="esp">▣ &nbsp; ESP DEMO</button>
+</nav>
+<section id="dashboard" class="panel active">
+<div class="grid">
+<div class="card"><h2>Visão geral</h2><p class="sub">Seu ambiente de treinamento</p>
+<div class="metric"><span>Dispositivo-alvo</span><b>iPhone 13 Pro</b></div><div class="metric"><span>Modo</span><b style="color:var(--green)">Simulador local</b></div><div class="metric"><span>Compatibilidade</span><b>Safari / iOS</b></div><div class="metric"><span>Conexão externa</span><b>Não necessária</b></div>
+</div>
+<div class="card"><h2>Acesso rápido</h2><p class="sub">Escolha uma ferramenta de treino</p>
+<div class="actions"><button class="primary" onclick="showTab('aim')">INICIAR TREINO</button><button class="secondary" onclick="showTab('fov')">AJUSTAR FOV</button></div>
+<p class="sub" style="margin-top:20px">Dica: adicione esta página à Tela de Início do iPhone pelo menu Compartilhar do Safari.</p>
+</div></div></section>
+<section id="aim" class="panel"><div class="grid">
+<div class="card"><h2>Aim Trainer</h2><p class="sub">Toque nos alvos que aparecem na arena. Treino fictício, sem conexão com jogos.</p>
+<div class="arena" id="aimArena"><button class="target" id="target" aria-label="Alvo de treino"></button></div>
+<div class="actions"><button class="primary" id="startAim">COMEÇAR / NOVO ALVO</button><button class="secondary" id="resetAim">ZERAR PONTUAÇÃO</button></div>
+</div>
+<div class="card"><h2>Estatísticas</h2><p class="sub">Sessão atual</p><div class="metric"><span>Acertos</span><b id="hits">0</b></div><div class="metric"><span>Tempo</span><b id="timer">0 s</b></div><div class="metric"><span>Precisão</span><b id="accuracy">—</b></div><p class="sub" style="margin-top:16px">A pontuação é calculada somente pelos toques nos alvos desta página.</p></div>
+</div></section>
+<section id="fov" class="panel"><div class="grid">
+<div class="card"><h2>FOV Simulator</h2><p class="sub">Visualize como diferentes ângulos alteram uma representação abstrata do campo de visão.</p>
+<label>Campo de visão <output id="fovValue">90°</output></label><input id="fovRange" type="range" min="40" max="120" value="90">
+<div class="arena" style="display:grid;place-items:center"><div id="fovCone" style="width:220px;height:220px;border:2px solid var(--red);border-radius:50%;clip-path:polygon(50% 50%,0 0,100% 0);background:#ff29481c;box-shadow:0 0 30px #ff294833"></div><div style="position:absolute;color:#ddd;font-size:11px;bottom:18px">VISUALIZAÇÃO SIMULADA</div></div>
+</div><div class="card"><h2>Configuração</h2><p class="sub">Ajuste livremente e observe a prévia.</p><div class="metric"><span>Ângulo selecionado</span><b id="fovMetric">90°</b></div><div class="metric"><span>Faixa</span><b>40° – 120°</b></div><p class="sub" style="margin-top:16px">Este controle não altera a câmera, sensibilidade ou qualquer configuração do Free Fire.</p></div>
+</div></section>
+<section id="esp" class="panel"><div class="grid">
+<div class="card"><h2>ESP Demo</h2><p class="sub">Demonstração visual de marcadores fictícios em uma arena própria.</p>
+<div class="arena" id="espArena"><div style="position:absolute;left:12%;top:20%;width:55px;height:90px;border:1px solid var(--green);color:var(--green);font-size:9px;padding:4px">BOT 01</div><div style="position:absolute;right:15%;top:45%;width:55px;height:90px;border:1px solid var(--red);color:var(--red);font-size:9px;padding:4px">BOT 02</div><div style="position:absolute;left:48%;top:12%;width:55px;height:90px;border:1px dashed #e9c35b;color:#e9c35b;font-size:9px;padding:4px">BOT 03</div></div>
+<div class="actions"><button class="primary" id="toggleEsp">OCULTAR MARCADORES</button></div>
+</div><div class="card"><h2>Legenda</h2><p class="sub">Elementos desenhados apenas nesta demonstração.</p><div class="metric"><span>BOT 01</span><b style="color:var(--green)">Marcador A</b></div><div class="metric"><span>BOT 02</span><b style="color:var(--red)">Marcador B</b></div><div class="metric"><span>BOT 03</span><b style="color:#e9c35b">Marcador C</b></div><p class="sub" style="margin-top:16px">Não há leitura de memória, captura de tela ou detecção de pessoas no jogo.</p></div>
+</div></section>
+<footer>CART3R FF TOOL · INDEPENDENT TRAINING PROTOTYPE · 2026</footer>
+</div>
+<script>
+const tabs=document.querySelectorAll('[data-tab]');
+function showTab(id){document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));tabs.forEach(b=>b.classList.toggle('active',b.dataset.tab===id));}
+tabs.forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+let hits=0,attempts=0,started=0;
+const target=document.getElementById('target'),arena=document.getElementById('aimArena');
+function moveTarget(){const r=arena.getBoundingClientRect();target.style.left=(25+Math.random()*50)+'%';target.style.top=(20+Math.random()*60)+'%';}
+target.addEventListener('click',()=>{if(!started)started=Date.now();hits++;attempts++;document.getElementById('hits').textContent=hits;document.getElementById('accuracy').textContent=Math.round(hits/attempts*100)+'%';document.getElementById('timer').textContent=Math.floor((Date.now()-started)/1000)+' s';moveTarget();});
+document.getElementById('startAim').addEventListener('click',()=>{if(!started)started=Date.now();moveTarget();});
+document.getElementById('resetAim').addEventListener('click',()=>{hits=0;attempts=0;started=0;document.getElementById('hits').textContent='0';document.getElementById('accuracy').textContent='—';document.getElementById('timer').textContent='0 s';moveTarget();});
+const range=document.getElementById('fovRange');range.addEventListener('input',()=>{const v=range.value;document.getElementById('fovValue').textContent=v+'°';document.getElementById('fovMetric').textContent=v+'°';document.getElementById('fovCone').style.clipPath=`polygon(50% 50%, ${50-50*Math.sin(v*Math.PI/360)}% ${50-50*Math.cos(v*Math.PI/360)}%, ${50+50*Math.sin(v*Math.PI/360)}% ${50-50*Math.cos(v*Math.PI/360)}%)`;});
+let visible=true;document.getElementById('toggleEsp').addEventListener('click',()=>{visible=!visible;document.querySelectorAll('#espArena > div').forEach(x=>x.style.display=visible?'block':'none');document.getElementById('toggleEsp').textContent=visible?'OCULTAR MARCADORES':'MOSTRAR MARCADORES';});
+moveTarget();
+</script>
+</body></html>
